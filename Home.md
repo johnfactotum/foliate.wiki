@@ -41,3 +41,12 @@ Other speech synthesis programs can be used, but Foliate expects the following i
 1. The program would read text from `stdin` and speak them
 2. Return when finished speaking
 3. Stop speaking when `SIGINT` is received
+
+## My book is not displayed properly!
+
+You can help by testing out whether it's a problem with Epub.js, or a problem specific to Foliate:
+
+1. Go to https://futurepress.github.io/epub.js/examples/input.html (It's best to test with a WebKit-based browser, as there are sometimes WebKit specific issues)
+2. Use the input button at the top of that page to choose your file. Note that the button might not show if your viewport is too small. Try resizing the window or zooming out if you don't see the button.
+3. The prev/next button on their example is currently broken. However, if you open your browser's developer tools, you should be able to use the console and run `rendition.next()` and `rendition.prev()`.
+4. If it doesn't work, consider [reporting the issue upstream](https://github.com/futurepress/epub.js/issues). If it only fails in Foliate, you can [report it here](https://github.com/johnfactotum/foliate/issues).
