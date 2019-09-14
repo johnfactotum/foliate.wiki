@@ -1,3 +1,12 @@
+
+## Table of Contents
+
+- [Reading progress slider not showing up?](#reading-progress-slider-not-showing-up)
+- [How are notes and bookmarks stored?](#how-are-notes-and-bookmarks-stored)
+- [How to use text-to-speech?](#how-to-use-text-to-speech)
+- [How to use custom themes?](#how-to-use-custom-themes)
+- [My book is not displayed properly!](#my-book-is-not-displayed-properly)
+
 ## Reading progress slider not showing up?
 
 In order to display the slider, Epub.js must generate locations for the entire book. For books with lots of pages, this could take a while. In the meantime, you can still read the book and use all other functionalities normally.
@@ -41,6 +50,44 @@ Other speech synthesis programs can be used, but Foliate expects the following i
 1. The program would read text from `stdin` and speak them
 2. Return when finished speaking
 3. Stop speaking when `SIGINT` is received
+
+## How to use custom themes?
+
+The themes can be configured from the preferences. You can also manually edit the file `/home/user/.config/com.github.johnfactotum.Foliate/themes.json` (or create the file if does not already exists).
+
+If you're using the flatpak version, the file should be placed in `~/.var/app/com.github.johnfactotum.Foliate/config/com.github.johnfactotum.Foliate`.
+
+The themes are specified like this (using the [Nord](https://github.com/arcticicestudio/nord) colors as an example):
+
+```json
+{
+    "themes": {
+        "Light": {
+            "color": "#000",
+            "background": "#fff",
+            "link": "blue",
+            "darkMode": false,
+            "invert": false
+        },
+        "Nord": {
+            "color": "#d8dee9",
+            "background": "#2e3440",
+            "link": "#88c0d0",
+            "darkMode": true,
+            "invert": false
+        },
+        "Nord Invert": {
+            "color": "#171f27",
+            "background": "#c0c8d1",
+            "link": "#467381",
+            "darkMode": true,
+            "invert": true
+        }
+    }
+}
+```
+
+Note that you can set invert to true, and it'll just be like invert mode except with your custom colors! But it's actually invert and hue-rotate by 180 degrees. In this example, GIMP was used to invert and rotate the colors. It won't be exactly the same as the original colors, though, see [this question](https://stackoverflow.com/questions/19187905/).
 
 ## My book is not displayed properly!
 
