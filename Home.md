@@ -50,3 +50,7 @@ You can help by testing out whether it's a problem with Epub.js, or a problem sp
 2. Use the input button at the top of that page to choose your file. Note that the button might not show if your viewport is too small. Try resizing the window or zooming out if you don't see the button.
 3. The prev/next button on their example is currently broken. However, if you open your browser's developer tools, you should be able to use the console and run `rendition.next()` and `rendition.prev()`.
 4. If it doesn't work, consider [reporting the issue upstream](https://github.com/futurepress/epub.js/issues). If it only fails in Foliate, you can [report it here](https://github.com/johnfactotum/foliate/issues).
+
+## Known issues
+
+Books with vertical text are not currently supported. This has been reported [upstream](https://github.com/futurepress/epub.js/issues/957).
