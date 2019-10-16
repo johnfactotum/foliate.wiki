@@ -35,9 +35,10 @@ Inside the JSON file, the structure looks like this:
       // ... and your note
       "note": "Very droll, René."
     },
-    "bookmarks": [] // bookmarks are stored here
-    "metadata": { /* the book's metadata is provided here for convenience, starting from v1.5.0 */ }
-  ]
+    // ...
+  ],
+  "bookmarks": [], // bookmarks are stored here
+  "metadata": { /* the book's metadata is provided here for convenience, starting from v1.5.0 */ }
 }
 ```
 The "epubcfi(...)" parts are [EPUB Canonical Fragment Identifiers](https://www.idpf.org/epub/linking/cfi/), which is the "standardized method for referencing arbitrary content within an EPUB® Publication."
