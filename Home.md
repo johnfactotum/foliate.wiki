@@ -52,6 +52,14 @@ Other speech synthesis programs can be used, but Foliate expects the following i
 2. Return when finished speaking
 3. Stop speaking when `SIGINT` is received
 
+If the program doesn't support this, one can write a wrapper script and set it as the TTS command. For example, to use [gTTS](https://gtts.readthedocs.io/), the following script can be used:
+```bash
+#!/bin/bash
+gtts-cli --file /dev/stdin | play -t mp3 - &
+trap 'kill $!; exit 0' INT
+wait
+```
+
 ## How to use custom themes?
 
 The themes can be configured from the preferences. You can also manually edit the file `/home/user/.config/com.github.johnfactotum.Foliate/themes.json` (or create the file if does not already exists).
