@@ -6,6 +6,8 @@
 - [How to use text-to-speech?](#how-to-use-text-to-speech)
 - [How to use custom themes?](#how-to-use-custom-themes)
 - [My book is not displayed properly!](#my-book-is-not-displayed-properly)
+- [Custom styles are not applied consistently](#custom-styles-are-not-applied-consistently)
+- [Known issues](#known-issues)
 
 ## Reading progress slider not showing up?
 
@@ -106,6 +108,14 @@ You can help by testing out whether it's a problem with Epub.js, or a problem sp
 2. Use the input button at the top of that page to choose your file. Note that the button might not show if your viewport is too small. Try resizing the window or zooming out if you don't see the button.
 3. The prev/next button on their example is currently broken. However, if you open your browser's developer tools, you should be able to use the console and run `rendition.next()` and `rendition.prev()`.
 4. If it doesn't work, consider [reporting the issue upstream](https://github.com/futurepress/epub.js/issues). If it only fails in Foliate, you can [report it here](https://github.com/johnfactotum/foliate/issues).
+
+## Custom styles are not applied consistently
+
+Currently Foliate only overrides font-size on `body` and `p` with `!important`, and it may not work with some books' stylesheet. You can edit the book (either manually or with an editor) and view the stylesheet to see what's causing this, then we can see if we can override it without breaking other books.
+
+Generally, it's kind of hard to strike a balance between user control and publisher control. Ultimately, it is up to the publishers to not hardcode styles too much.
+
+See: [#2](https://github.com/johnfactotum/foliate/issues/2), [#34](https://github.com/johnfactotum/foliate/issues/34), [#67](https://github.com/johnfactotum/foliate/issues/67), [#173](https://github.com/johnfactotum/foliate/issues/173), [#220](https://github.com/johnfactotum/foliate/issues/220)
 
 ## Known issues
 
