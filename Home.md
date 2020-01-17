@@ -6,7 +6,7 @@
 - [How to use text-to-speech?](#how-to-use-text-to-speech)
 - [How to use custom themes?](#how-to-use-custom-themes)
 - [My book is not displayed properly!](#my-book-is-not-displayed-properly)
-- [Custom styles are not applied consistently](#custom-styles-are-not-applied-consistently)
+- [Custom style isn't applied consistently](#custom-style-isnt-applied-consistently)
 - [Known issues](#known-issues)
 
 ## Reading progress slider not showing up?
@@ -109,7 +109,7 @@ You can help by testing out whether it's a problem with Epub.js, or a problem sp
 3. The prev/next button on their example is currently broken. However, if you open your browser's developer tools, you should be able to use the console and run `rendition.next()` and `rendition.prev()`.
 4. If it doesn't work, consider [reporting the issue upstream](https://github.com/futurepress/epub.js/issues). If it only fails in Foliate, you can [report it here](https://github.com/johnfactotum/foliate/issues).
 
-## Custom styles are not applied consistently
+## Custom style isn't applied consistently
 
 Currently Foliate only overrides font-size on `body` and `p` with `!important`, and it may not work with some books' stylesheet. You can edit the book (either manually or with an editor) and view the stylesheet to see what's causing this, then we can see if we can override it without breaking other books.
 
