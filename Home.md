@@ -64,41 +64,10 @@ wait
 
 ## How to use custom themes?
 
-The themes can be configured from the preferences. You can also manually edit the file `/home/user/.config/com.github.johnfactotum.Foliate/themes.json` (or create the file if does not already exists).
+The themes can be configured from the preferences. This is the recommended way.
 
-If you're using the flatpak version, the file should be placed in `~/.var/app/com.github.johnfactotum.Foliate/config/com.github.johnfactotum.Foliate`.
+If you want to manually edit themes, you can edit the file `/home/user/.config/com.github.johnfactotum.Foliate/themes.json` (or create the file if does not already exists). If you're using the flatpak version, the file should be placed in `~/.var/app/com.github.johnfactotum.Foliate/config/com.github.johnfactotum.Foliate`.
 
-The themes are specified like this (using the [Nord](https://github.com/arcticicestudio/nord) colors as an example):
-
-```json
-{
-    "themes": {
-        "Light": {
-            "color": "#000",
-            "background": "#fff",
-            "link": "blue",
-            "darkMode": false,
-            "invert": false
-        },
-        "Nord": {
-            "color": "#d8dee9",
-            "background": "#2e3440",
-            "link": "#88c0d0",
-            "darkMode": true,
-            "invert": false
-        },
-        "Nord Invert": {
-            "color": "#171f27",
-            "background": "#c0c8d1",
-            "link": "#467381",
-            "darkMode": true,
-            "invert": true
-        }
-    }
-}
-```
-
-Note that you can set invert to true, and it'll just be like invert mode except with your custom colors! But it's actually invert and hue-rotate by 180 degrees. In this example, GIMP was used to invert and rotate the colors. It won't be exactly the same as the original colors, though, see [this question](https://stackoverflow.com/questions/19187905/).
 
 ## My book is not displayed properly!
 
