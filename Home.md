@@ -64,7 +64,7 @@ wait
 
 ## How to use custom themes?
 
-The themes can be configured from the preferences. This is the recommended way.
+The themes can be configured from the menu. This is the recommended way.
 
 If you want to manually edit themes, you can edit the file `/home/user/.config/com.github.johnfactotum.Foliate/themes.json` (or create the file if does not already exists). If you're using the flatpak version, the file should be placed in `~/.var/app/com.github.johnfactotum.Foliate/config/com.github.johnfactotum.Foliate`.
 
