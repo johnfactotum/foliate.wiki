@@ -7,6 +7,7 @@
 - [How to use custom themes?](#how-to-use-custom-themes)
 - [My book is not displayed properly!](#my-book-is-not-displayed-properly)
 - [Custom style isn't applied consistently](#custom-style-isnt-applied-consistently)
+- [How are reading time estimates calculated?](#how-are-reading-time-estimates-calculated)
 - [Known issues](#known-issues)
 
 ## Reading progress slider not showing up?
@@ -85,6 +86,10 @@ Currently Foliate only overrides font-size on `body` and `p` with `!important`, 
 Generally, it's kind of hard to strike a balance between user control and publisher control. Ultimately, it is up to the publishers to not hardcode styles too much.
 
 See: [#2](https://github.com/johnfactotum/foliate/issues/2), [#34](https://github.com/johnfactotum/foliate/issues/34), [#67](https://github.com/johnfactotum/foliate/issues/67), [#173](https://github.com/johnfactotum/foliate/issues/173), [#220](https://github.com/johnfactotum/foliate/issues/220)
+
+## How are reading time estimates calculated?
+
+Currently, it simply uses the number of characters as a rough estimate, with adjustments applied to CJK languages. (If it's wildly inaccurate for some language, please open an issue!) It isn't based on the page turning speed.
 
 ## Known issues
 
