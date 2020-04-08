@@ -8,7 +8,7 @@
 - [My book is not displayed properly!](#my-book-is-not-displayed-properly)
 - [Custom style isn't applied consistently](#custom-style-isnt-applied-consistently)
 - [How are reading time estimates calculated?](#how-are-reading-time-estimates-calculated)
-- [Why does the Flatpak requires sandbox escape?](#why-does-the-flatpak-requires-sandbox-escape)
+- [Why does the Flatpak require sandbox escape?](#why-does-the-flatpak-require-sandbox-escape)
 - [Known issues](#known-issues)
 
 ## Reading progress slider not showing up?
