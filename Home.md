@@ -92,7 +92,7 @@ See: [#2](https://github.com/johnfactotum/foliate/issues/2), [#34](https://githu
 
 Currently, it simply uses the number of characters as a rough estimate, with adjustments applied to CJK languages. (If it's wildly inaccurate for some language, please open an issue!) It isn't based on the page turning speed.
 
-## Why does the Flatpak requires sandbox escape?
+## Why does the Flatpak require sandbox escape?
 
 Foliate requires the `--talk-name=org.freedesktop.Flatpak` permission in order to access `dictd` and text-to-speech programs on the host. If you don't need these functionalities, you can override this permission.
 
