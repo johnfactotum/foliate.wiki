@@ -8,6 +8,7 @@
 - [My book is not displayed properly!](#my-book-is-not-displayed-properly)
 - [Custom style isn't applied consistently](#custom-style-isnt-applied-consistently)
 - [How are reading time estimates calculated?](#how-are-reading-time-estimates-calculated)
+- [Why does the Flatpak requires sandbox escape?](#why-does-the-flatpak-requires-sandbox-escape)
 - [Known issues](#known-issues)
 
 ## Reading progress slider not showing up?
@@ -90,6 +91,10 @@ See: [#2](https://github.com/johnfactotum/foliate/issues/2), [#34](https://githu
 ## How are reading time estimates calculated?
 
 Currently, it simply uses the number of characters as a rough estimate, with adjustments applied to CJK languages. (If it's wildly inaccurate for some language, please open an issue!) It isn't based on the page turning speed.
+
+## Why does the Flatpak requires sandbox escape?
+
+Foliate requires the `--talk-name=org.freedesktop.Flatpak` permission in order to access `dictd` and text-to-speech programs on the host. If you don't need these functionalities, you can override this permission.
 
 ## Known issues
 
