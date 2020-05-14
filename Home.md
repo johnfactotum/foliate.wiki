@@ -49,7 +49,7 @@ The "epubcfi(...)" parts are [EPUB Canonical Fragment Identifiers](https://www.i
 
 ## How to use text-to-speech?
 
-Foliate supports `espeak`/`espeak-ng` and `festival`. The exact command can be configured in the preference dialog.
+Foliate supports eSpeak, eSpeak NG, and Festival. To use them, you have to set the TTS command in the preferences to `espeak`, `espeak-ng`, or `festival --tts`. You can supply additional flags to change the voice or other options (use `man espeak-ng` or `man festival` to see all the options).
 
 Other speech synthesis programs can be used, but Foliate expects the following interface:
 1. The program would read text from `stdin` and speak them
@@ -64,12 +64,15 @@ trap 'kill $!; exit 0' INT
 wait
 ```
 
+Note that when run as a Flatpak, Foliate will need to access and run TTS programs on the host system. See ["Why does the Flatpak require sandbox escape?"](https://github.com/johnfactotum/foliate/wiki#why-does-the-flatpak-require-sandbox-escape).
+
 ## How to use custom themes?
 
 The themes can be configured from the menu. This is the recommended way.
 
 If you want to manually edit themes, you can edit the file `/home/user/.config/com.github.johnfactotum.Foliate/themes.json` (or create the file if does not already exists). If you're using the flatpak version, the file should be placed in `~/.var/app/com.github.johnfactotum.Foliate/config/com.github.johnfactotum.Foliate`.
 
+Note that since v2.0, the underlying settings now store the colors directly, instead of referencing the themes. So you can change the theme with `dconf-editor` or, from the command line, with `gsettings`, without needing to modify `themes.json` at all. The themes from `themes.json` merely provide a way to quickly switch color schemes from the GUI.
 
 ## My book is not displayed properly!
 
@@ -94,7 +97,7 @@ Currently, it simply uses the number of characters as a rough estimate, with adj
 
 ## Why does the Flatpak require sandbox escape?
 
-Foliate requires the `--talk-name=org.freedesktop.Flatpak` permission in order to access `dictd` and text-to-speech programs on the host. If you don't need these functionalities, you can override this permission.
+Foliate requires the `--talk-name=org.freedesktop.Flatpak` permission in order to access offline dictionary and text-to-speech programs on the host. If you don't need these functionalities, you can override this permission.
 
 ## Known issues
 
