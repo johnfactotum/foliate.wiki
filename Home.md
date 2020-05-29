@@ -98,7 +98,3 @@ Currently, it simply uses the number of characters as a rough estimate, with adj
 ## Why does the Flatpak require sandbox escape?
 
 Foliate requires the `--talk-name=org.freedesktop.Flatpak` permission in order to access offline dictionary and text-to-speech programs on the host. If you don't need these functionalities, you can override this permission.
-
-## Known issues
-
-Books with vertical text are not currently supported. This has been reported [upstream](https://github.com/futurepress/epub.js/issues/957).
