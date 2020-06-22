@@ -14,6 +14,7 @@
 - [Security](#Security)
     - [Is Foliate secure?](#is-foliate-secure)
     - [Why does the Flatpak require sandbox escape?](#why-does-the-flatpak-require-sandbox-escape)
+- [For Publishers and Developers](#for-publishers-and-developers)
 
 ## Reading
 
@@ -132,3 +133,10 @@ Some books might require JavaScript to function. You can enable JavaScript by en
 ### Why does the Flatpak require sandbox escape?
 
 Foliate requires the `--talk-name=org.freedesktop.Flatpak` permission in order to access offline dictionary and text-to-speech programs on the host. If you don't need these functionalities, you can override this permission.
+
+## For Publishers and Developers
+
+- WeKit's Developer Tools can be accessed by going to the primary menu > _Advanced_ > _Enable Developer Tools_. After that, you can right click on any element and select _Inspect Element_.
+
+  Note: it's recommended that you detach the Developer Tools panel to a separate window, as shortcuts set on the viewer window will interfere with key presses in Developer Tools.
+- Foliate supports Apple Books's `__ibooks_internal_theme` attribute. It can be used in CSS selectors to apply styles based on the theme.
