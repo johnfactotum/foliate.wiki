@@ -108,7 +108,7 @@ Inside the JSON file, the structure looks like this:
   "metadata": { /* the book's metadata is provided here for convenience, starting from v1.5.0 */ }
 }
 ```
-The "epubcfi(...)" parts are [EPUB Canonical Fragment Identifiers](https://www.idpf.org/epub/linking/cfi/), which is the "standardized method for referencing arbitrary content within an EPUB® Publication."
+The "epubcfi(...)" parts are [EPUB Canonical Fragment Identifiers](http://idpf.org/epub/linking/cfi/epub-cfi.html), which is the "standardized method for referencing arbitrary content within an EPUB® Publication."
 
 ### Why does it show a warning dialog when I try to add annotations?
 
