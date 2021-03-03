@@ -2,9 +2,10 @@
 
 - [Reading](#reading)
     - [Reading progress slider not showing up?](#reading-progress-slider-not-showing-up)
+    - [What are "locations"?](#what-are-locations)
+    - [How are reading time estimates calculated?](#how-are-reading-time-estimates-calculated)
     - [How to use text-to-speech?](#how-to-use-text-to-speech)
     - [How to use custom themes?](#how-to-use-custom-themes)
-    - [How are reading time estimates calculated?](#how-are-reading-time-estimates-calculated)
     - [My book is not displayed properly!](#my-book-is-not-displayed-properly)
     - [Custom style isn't applied consistently](#custom-style-isnt-applied-consistently)
 - [Bookmarks & Annotations](#bookmarks-annotations)
@@ -20,11 +21,21 @@
 
 ### Reading progress slider not showing up?
 
-In order to display the slider, Epub.js must generate locations for the entire book. For books with lots of pages, this could take a while. In the meantime, you can still read the book and use all other functionalities normally.
+In order to display the slider, Epub.js must generate [locations](#what-are-locations) for the entire book. For books with lots of pages, this could take a while. In the meantime, you can still read the book and use all other functionalities normally.
 
 Once the locations are generated, the info is cached (in `~/.cache/com.github.johnfactotum.Foliate`) and should load instantly next time you open the book.
 
 If "Cache locations" is disabled, a chapter slider will be shown instead.
+
+### What are "locations"?
+
+In Foliate, a book is divided into _locations_. Each location is 1024 characters long. This serves as a "page count" that is independent from the size of the viewport.
+
+After the locations are loaded, the current location number and the total number of locations will be displayed on the footer by default. You can also access this information by clicking on the progress percentage button on the navbar, or by <kbd>Ctrl</kbd>+<kbd>L</kbd>.
+
+### How are reading time estimates calculated?
+
+Currently, it simply uses the number of [locations](#what-are-locations) (i.e. a character count) as a rough estimate, with adjustments applied to CJK languages. (If it's wildly inaccurate for some language, please open an issue!) It isn't based on the page turning speed.
 
 ### How to use text-to-speech?
 
@@ -54,10 +65,6 @@ The themes can be configured from the menu. This is the recommended way.
 If you want to manually edit themes, you can edit the file `/home/user/.config/com.github.johnfactotum.Foliate/themes.json` (or create the file if does not already exists). If you're using the flatpak version, the file should be placed in `~/.var/app/com.github.johnfactotum.Foliate/config/com.github.johnfactotum.Foliate`.
 
 Note that since v2.0, the underlying settings now store the colors directly, instead of referencing the themes. So you can change the theme with `dconf-editor` or, from the command line, with `gsettings`, without needing to modify `themes.json` at all. The themes from `themes.json` merely provide a way to quickly switch color schemes from the GUI.
-
-### How are reading time estimates calculated?
-
-Currently, it simply uses the number of characters as a rough estimate, with adjustments applied to CJK languages. (If it's wildly inaccurate for some language, please open an issue!) It isn't based on the page turning speed.
 
 ### My book is not displayed properly!
 
@@ -94,6 +101,7 @@ Inside the JSON file, the structure looks like this:
   "lastLocation": "epubcfi(/6/12[main2]!/4/2/2/2/1:0)", // your reading progress
   "annotations": [
     {
+      // EPUB CFI of the highlighted text
       "value": "epubcfi(/6/12[main2]!/4/2/2/2,/1:0,/1:286)",
       // highlight color
       "color": "aqua",
@@ -108,7 +116,8 @@ Inside the JSON file, the structure looks like this:
   "metadata": { /* the book's metadata is provided here for convenience, starting from v1.5.0 */ }
 }
 ```
-The "epubcfi(...)" parts are [EPUB Canonical Fragment Identifiers](http://idpf.org/epub/linking/cfi/epub-cfi.html), which is the "standardized method for referencing arbitrary content within an EPUB® Publication."
+
+The "epubcfi(...)" parts are [(EPUB) Canonical Fragment Identifiers](http://idpf.org/epub/linking/cfi/epub-cfi.html), which is the "standardized method for referencing arbitrary content within an EPUB® Publication."
 
 ### Why does it show a warning dialog when I try to add annotations?
 
